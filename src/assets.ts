@@ -9,11 +9,11 @@ export {
   buildAssetManifest,
   buildAssets,
   createMemoryStorage
-} from "./asset-handler";
+} from "./asset-handler.js";
 export type {
   AssetConfig,
   AssetMetadata,
   AssetManifest,
   AssetStorage
-} from "./asset-handler";
-export { inferContentType, isTextContentType } from "./mime";
+} from "./asset-handler.js";
+export { inferContentType, isTextContentType } from "./mime.js";

@@ -9,7 +9,7 @@
  * cloudflare-asset-worker by Timo Wilhelm.
  */
 
-import { inferContentType } from "./mime";
+import { inferContentType } from "./mime.js";
 
 // ── Storage interface ───────────────────────────────────────────────
 

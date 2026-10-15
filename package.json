@@ -9,6 +9,9 @@
     "url": "git+https://github.com/fungi-computer/cloudflare-worker-bundler.git"
   },
   "author": "Cloudflare Inc.",
+  "contributors": [
+    "Levi <levi@technomancy.dev>"
+  ],
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
