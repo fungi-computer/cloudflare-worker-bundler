@@ -1,0 +1,22 @@
+@fungi.computer/cloudflare-worker-bundler
+Copyright (c) 2025 Cloudflare, Inc.
+
+This package is a fork of @cloudflare/worker-bundler 0.2.3
+(https://github.com/cloudflare/agents/tree/%40cloudflare/worker-bundler%400.2.3/packages/worker-bundler,
+commit d42494503efe836a073fbf911fae1fbd12253198), distributed under the MIT
+License in LICENSE.
+
+Changes from upstream, made by Fungi Computer:
+
+- src/assets.ts: a new `./assets` entry that exports asset serving
+  (handleAssetRequest, buildAssetManifest, buildAssets, createMemoryStorage,
+  inferContentType, isTextContentType) without the esbuild/Sucrase bundler
+  graph. src/index.ts re-exports the same names from it.
+- src/file-system.ts: imports DurableObjectStorage from
+  @cloudflare/workers-types, which is now a dependency, so the published
+  declarations type-check without ambient Workers types.
+- scripts/build.ts: builds the `./assets` entry and drops the upstream
+  monorepo declaration-formatting step.
+- src/index.ts, src/app.ts, src/asset-handler.ts: three expressions rewritten
+  without a redundant spread so the fork passes oxlint's correctness rules.
+- Only the Node-runnable upstream tests (asset-handler, redos) are kept.

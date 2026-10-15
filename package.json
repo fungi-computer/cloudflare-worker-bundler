@@ -1,0 +1,83 @@
+{
+  "name": "@fungi.computer/cloudflare-worker-bundler",
+  "description": "Fork of @cloudflare/worker-bundler with an asset-serving entry free of the bundler graph",
+  "version": "0.2.3-fungi.0",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fungi-computer/cloudflare-worker-bundler.git"
+  },
+  "author": "Cloudflare Inc.",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./typescript": {
+      "types": "./dist/typescript.d.ts",
+      "import": "./dist/typescript.js"
+    },
+    "./assets": {
+      "types": "./dist/assets.d.ts",
+      "import": "./dist/assets.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "build": "tsx ./scripts/build.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "../../node_modules/.bin/oxlint --config .oxlintrc.json --deny-warnings src scripts vitest.config.ts",
+    "test": "../../node_modules/.bin/vitest run --config vitest.config.ts",
+    "pack": "mkdir -p ../../.botanical/cloudflare-worker-bundler-pack && pnpm pack --pack-destination ../../.botanical/cloudflare-worker-bundler-pack",
+    "smoke": "node --input-type=module -e \"import('./dist/assets.js').then(({buildAssetManifest, handleAssetRequest}) => { if (typeof buildAssetManifest !== 'function' || typeof handleAssetRequest !== 'function') process.exit(1); })\""
+  },
+  "dependencies": {
+    "@cloudflare/workers-types": "5.20260828.1",
+    "@typescript/vfs": "1.6.4",
+    "es-module-lexer": "2.3.2",
+    "esbuild-wasm": "0.28.1",
+    "fflate": "0.8.3",
+    "resolve.exports": "2.0.3",
+    "semver": "7.8.5",
+    "smol-toml": "1.8.0",
+    "sucrase": "3.35.1",
+    "typescript": "6.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.13.3",
+    "@types/semver": "7.7.1",
+    "esbuild": "0.28.2",
+    "tsdown": "0.22.3",
+    "tsx": "4.23.12",
+    "vitest": "4.1.11"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "botanical": {
+    "role": "fork",
+    "operations": {
+      "lint": "required",
+      "typecheck": "required",
+      "build": "required",
+      "test": "required",
+      "docs": {
+        "status": "not-applicable",
+        "reason": "Upstream fork; README.md and NOTICE are its documentation, not a generated Botanical API page"
+      },
+      "pack": "required",
+      "smoke": "required",
+      "stranger": {
+        "status": "not-applicable",
+        "reason": "Upstream fork; the pack and smoke tasks prove the published ./assets entry"
+      }
+    }
+  }
+}
