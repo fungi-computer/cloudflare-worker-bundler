@@ -1,0 +1,43 @@
+{
+  "expectedTarballFiles": [
+    "package/LICENSE",
+    "package/NOTICE",
+    "package/README.md",
+    "package/dist/assets-BlVFmWBF.js",
+    "package/dist/assets-BlVFmWBF.js.map",
+    "package/dist/assets-DRLBVxeq.d.ts",
+    "package/dist/assets.d.ts",
+    "package/dist/assets.js",
+    "package/dist/esbuild.wasm",
+    "package/dist/file-system-BiCBagWj.d.ts",
+    "package/dist/index.d.ts",
+    "package/dist/index.js",
+    "package/dist/index.js.map",
+    "package/dist/installer-DDvaMqav.js",
+    "package/dist/installer-DDvaMqav.js.map",
+    "package/dist/typescript.d.ts",
+    "package/dist/typescript.js",
+    "package/dist/typescript.js.map",
+    "package/package.json"
+  ],
+  "localDependencies": [],
+  "runtimeFixture": "test/stranger/runtime.mjs",
+  "typechecks": [
+    {
+      "fixture": "test/stranger/consumer.mts",
+      "environment": {
+        "types": [
+          "node"
+        ],
+        "lib": [
+          "ESNext",
+          "DOM",
+          "DOM.Iterable"
+        ]
+      }
+    }
+  ],
+  "consumerDevDependencies": {
+    "@types/node": "24.13.3"
+  }
+}
