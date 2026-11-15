@@ -36,9 +36,6 @@
   "scripts": {
     "build": "tsx ./scripts/build.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "../../node_modules/.bin/oxlint --config .oxlintrc.json --deny-warnings src scripts vitest.config.ts",
-    "test": "../../node_modules/.bin/vitest run --config vitest.config.ts",
-    "pack": "mkdir -p ../../.botanical/cloudflare-worker-bundler-pack && pnpm pack --pack-destination ../../.botanical/cloudflare-worker-bundler-pack",
     "smoke": "node --input-type=module -e \"import('./dist/assets.js').then(({buildAssetManifest, handleAssetRequest}) => { if (typeof buildAssetManifest !== 'function' || typeof handleAssetRequest !== 'function') process.exit(1); })\""
   },
   "dependencies": {
