@@ -1,7 +1,7 @@
 {
   "name": "@fungi.computer/cloudflare-worker-bundler",
   "description": "Fork of @cloudflare/worker-bundler with an asset-serving entry free of the bundler graph",
-  "version": "0.2.3-fungi.0",
+  "version": "0.2.3-fungi.1",
   "type": "module",
   "license": "MIT",
   "repository": {
