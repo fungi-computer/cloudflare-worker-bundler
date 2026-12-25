@@ -1,7 +1,7 @@
 {
   "name": "@fungi.computer/cloudflare-worker-bundler",
   "description": "Fork of @cloudflare/worker-bundler with an asset-serving entry free of the bundler graph",
-  "version": "0.2.3-fungi.2",
+  "version": "0.2.3-fungi.3",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -45,8 +45,8 @@
     "esbuild-wasm": "0.28.1",
     "fflate": "0.8.3",
     "resolve.exports": "2.0.3",
-    "semver": "7.8.5",
-    "smol-toml": "1.8.0",
+    "semver": "7.8.6",
+    "smol-toml": "1.9.1",
     "sucrase": "3.35.1",
     "typescript": "6.0.3"
   },
